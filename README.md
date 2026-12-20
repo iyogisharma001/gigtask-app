@@ -4,8 +4,7 @@ A cross-platform **React Native (Expo + TypeScript)** task management mobile app
 
 ## Demo
 
-- **Demo video:** _add your video link here_
-- **Android APK:** _add your APK link here (see "Build an Android APK" below)_
+- **Android APK:** [Download and install from Expo](https://expo.dev/accounts/iyogisharma3s-team/projects/gigtask-app/builds/550a297a-cbb7-482c-ad24-b14f2d645468) (open the link on an Android phone)
 
 ---
 
