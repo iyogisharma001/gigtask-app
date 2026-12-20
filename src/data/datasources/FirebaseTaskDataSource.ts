@@ -3,6 +3,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -33,6 +34,20 @@ export class FirebaseTaskDataSource {
           userId,
           docSnap.data() as Record<string, unknown>
         )
+      );
+    } catch (error) {
+      throw mapFirebaseError(error);
+    }
+  }
+
+  async getTask(userId: string, taskId: string): Promise<Task | null> {
+    try {
+      const snapshot = await getDoc(this.taskDoc(userId, taskId));
+      if (!snapshot.exists()) return null;
+      return fromFirestoreTask(
+        snapshot.id,
+        userId,
+        snapshot.data() as Record<string, unknown>
       );
     } catch (error) {
       throw mapFirebaseError(error);

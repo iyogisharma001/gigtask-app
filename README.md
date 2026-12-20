@@ -2,6 +2,29 @@
 
 A cross-platform **React Native (Expo + TypeScript)** task management mobile app built for the **WhatBytes React Native Developer Intern** assignment. Designed with **Clean Architecture**, **unidirectional state management**, **Material Design 3**, **Firebase Authentication + Cloud Firestore**, and **offline-first AsyncStorage caching**.
 
+## Demo
+
+- **Demo video:** _add your video link here_
+- **Android APK:** _add your APK link here (see "Build an Android APK" below)_
+
+---
+
+## Assignment Requirements Coverage
+
+| Requirement | Where it is implemented |
+| --- | --- |
+| Registration and login with Firebase Authentication (email/password) | `FirebaseAuthDataSource`, `LoginScreen`, `RegisterScreen` |
+| Clear error messages for invalid credentials | `mapFirebaseError` in `core/errors/AppError.ts` |
+| Create, edit, delete and view tasks | `TaskFormScreen`, `TaskDetailScreen`, `TaskListScreen` |
+| Task fields: title, description, due date, priority (low, medium, high) | `domain/entities/Task.ts` |
+| Tasks stored on Firebase (Cloud Firestore) | `FirebaseTaskDataSource` (`users/{uid}/tasks`) |
+| Local data storage | AsyncStorage cache in `LocalStorageDataSource` |
+| Mark tasks complete / incomplete | `ToggleTaskCompletionUseCase`, checkbox on `TaskCard` |
+| Filter by priority and status | `FilterBar` + `filterAndSortTasks` |
+| List sorted by due date (earliest to latest) | `filterAndSortTasks` |
+| Clean, responsive Material Design UI for iOS and Android | React Native Paper (MD3), safe areas, keyboard handling |
+| Clean architecture + BLoC-style state management | `domain` / `data` / `presentation` layers, Zustand stores |
+
 ---
 
 ## Features Implemented
@@ -85,7 +108,7 @@ gigtask-app/
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22 or newer (Node 24 LTS recommended; the Firebase SDK lists Node 24.12+)
 - npm
 - Expo Go app on iOS/Android (or an emulator/simulator)
 
@@ -151,10 +174,25 @@ The **Profile** tab will automatically switch to displaying **`Firebase Auth + C
 
 ---
 
-## Assignment Submission Checklist
-- [ ] Push this repo to GitHub (verify `.env` is NOT committed!)
-- [ ] Connect your Firebase project & record a short 60–90s demo video showing Sign Up, invalid credentials error, CRUD, toggle completion, filtering, sorting, and Profile
-- [ ] Double-check `README.md` includes your GitHub link / demo video link / APK link (optional EAS preview build)
-- [ ] Attach your **resume** to the email
-- [ ] Use **Reply All** when sending your submission
-- [ ] Submit before **20th Dec 2026 EOD**
+---
+
+## Build an Android APK
+
+The project includes an `eas.json` with a `preview` profile that builds an installable APK in the cloud (free Expo account needed).
+
+1. Add your Firebase values as EAS environment variables for the `preview` environment (the `.env` file is not uploaded because it is in `.gitignore`):
+   ```bash
+   npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_FIREBASE_API_KEY --value <value> --visibility plaintext
+   ```
+   Repeat for the other five `EXPO_PUBLIC_FIREBASE_*` keys in `.env.example`.
+2. Build the APK:
+   ```bash
+   npx eas-cli@latest build --platform android --profile preview
+   ```
+3. Share the download link that EAS prints when the build finishes.
+
+---
+
+## Author
+
+**Yogesh** · [GitHub](https://github.com/iyogisharma001)

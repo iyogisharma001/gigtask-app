@@ -71,20 +71,14 @@ export class TaskRepositoryImpl implements TaskRepository {
 
     if (this.mode === 'firebase') {
       await this.firebaseTasks.updateTask(userId, taskId, updates);
-      const updatedTask: Task = {
-        ...(target ?? {
-          id: taskId,
-          userId,
-          title: '',
-          description: '',
-          dueDate: new Date().toISOString(),
-          priority: 'medium',
-          completed: false,
-          createdAt: new Date().toISOString(),
-        }),
-        ...updates,
-        updatedAt: new Date().toISOString(),
-      };
+      // If the local cache is missing this task, read the saved copy from
+      // Firestore instead of building a blank placeholder task.
+      const updatedTask: Task | null = target
+        ? { ...target, ...updates, updatedAt: new Date().toISOString() }
+        : await this.firebaseTasks.getTask(userId, taskId);
+      if (!updatedTask) {
+        throw new AppError('NOT_FOUND', 'The requested task could not be found.');
+      }
       const next = target
         ? existing.map((t) => (t.id === taskId ? updatedTask : t))
         : [...existing, updatedTask];
